@@ -1,10 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="referrer" content="origin">
-<title>Multi-Website Viewer</title>
+<title>Website Embedder</title>
 
 <style>
 :root {
@@ -73,7 +73,9 @@ input {
   color:var(--text);
 }
 
-input::placeholder {color:var(--muted)}
+input::placeholder {
+  color:var(--muted);
+}
 
 button {
   padding:13px;
@@ -86,110 +88,14 @@ button {
   cursor:pointer;
 }
 
-button:hover {opacity:.88}
+button:hover {
+  opacity:.88;
+}
 
 #themeToggle {
   width:auto;
   padding:10px 16px;
   margin:0;
-}
-
-iframe {
-  display:block;
-  width:100%;
-  height:700px;
-  border:1px solid var(--border);
-  border-radius:8px;
-  margin-top:15px;
-  background:white;
-}
-
-.compatibility {
-  margin-top:12px;
-  padding:12px;
-  background:var(--status);
-  border-radius:8px;
-  color:var(--status-text);
-  font-size:14px;
-}
-
-a {color:#9b83e6}
-
-.bookmarks-section {
-  margin:0 0 20px;
-  padding:12px;
-  border:1px solid var(--border);
-  border-radius:8px;
-  background:var(--section);
-}
-
-.bookmarks-heading {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  margin-bottom:10px;
-  font-weight:bold;
-  font-size:14px;
-}
-
-#bookmarkCurrentButton {
-  width:auto;
-  margin:0;
-  padding:9px 13px;
-  font-size:13px;
-}
-
-#bookmarksList {
-  display:flex;
-  flex-wrap:wrap;
-  align-items:center;
-  gap:8px;
-}
-
-.bookmark-entry {
-  display:inline-flex;
-  align-items:center;
-  max-width:100%;
-  border:1px solid var(--border);
-  border-radius:8px;
-  overflow:hidden;
-  background:var(--tab);
-}
-
-.bookmark-open {
-  max-width:220px;
-  overflow:hidden;
-  text-overflow:ellipsis;
-  white-space:nowrap;
-  margin:0;
-  padding:9px 11px;
-  border-radius:0;
-  background:transparent;
-  color:var(--text);
-  font-size:13px;
-}
-
-.bookmark-remove {
-  width:30px;
-  min-width:30px;
-  margin:0;
-  padding:7px 0;
-  border-radius:0;
-  background:transparent;
-  color:var(--muted);
-  font-size:16px;
-}
-
-.bookmark-open:hover,.bookmark-remove:hover {
-  background:rgba(128,128,128,.18);
-  opacity:1;
-}
-
-#bookmarksEmpty {
-  margin:0;
-  color:var(--muted);
-  font-size:13px;
 }
 
 .tabs-container {
@@ -199,7 +105,6 @@ a {color:#9b83e6}
   overflow-x:auto;
   padding:8px 5px 0;
   border-bottom:1px solid var(--border);
-  scrollbar-width:thin;
 }
 
 .tab {
@@ -241,12 +146,6 @@ a {color:#9b83e6}
   background:transparent;
   color:var(--text);
   font-size:16px;
-  line-height:20px;
-}
-
-.close-tab:hover {
-  background:rgba(128,128,128,.25);
-  opacity:1;
 }
 
 #newTabButton {
@@ -257,11 +156,39 @@ a {color:#9b83e6}
   margin:0 0 5px;
   border-radius:8px;
   font-size:23px;
-  background:#6750a4;
 }
 
-.tab-panel {display:none}
-.tab-panel.active {display:block}
+.tab-panel {
+  display:none;
+}
+
+.tab-panel.active {
+  display:block;
+}
+
+.tab-message {
+  margin-top:12px;
+  color:var(--muted);
+}
+
+.compatibility {
+  margin-top:12px;
+  padding:12px;
+  background:var(--status);
+  border-radius:8px;
+  color:var(--status-text);
+  font-size:14px;
+}
+
+iframe {
+  display:block;
+  width:100%;
+  height:700px;
+  border:1px solid var(--border);
+  border-radius:8px;
+  margin-top:15px;
+  background:white;
+}
 
 .viewer-toolbar {
   display:flex;
@@ -285,231 +212,28 @@ a {color:#9b83e6}
   overflow:auto;
 }
 
-#viewerShell:fullscreen .tab-panel iframe {
+#viewerShell:fullscreen iframe {
   height:calc(100vh - 180px);
   margin-top:0;
   border:none;
 }
-
-#viewerShell:fullscreen .viewer-toolbar {
-  margin-bottom:10px;
-}
-
-.reddit-preview {
-  box-sizing:border-box;
-  width:100%;
-  margin-top:15px;
-  padding:20px;
-  border:1px solid var(--border);
-  border-radius:10px;
-  background:var(--section);
-  color:var(--text);
-}
-
-.reddit-preview-header {
-  display:flex;
-  align-items:center;
-  gap:10px;
-  margin-bottom:16px;
-  color:var(--muted);
-  font-size:14px;
-}
-
-.reddit-logo {
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  width:34px;
-  height:34px;
-  border-radius:50%;
-  background:#ff4500;
-  color:white;
-  font-size:21px;
-  font-weight:bold;
-}
-
-.reddit-preview h3 {
-  margin:8px 0 12px;
-  font-size:21px;
-  line-height:1.35;
-  overflow-wrap:anywhere;
-}
-
-.reddit-preview-note {
-  color:var(--muted);
-  font-size:13px;
-  line-height:1.5;
-}
-
-.reddit-preview-body {
-  color:var(--text);
-  font-size:15px;
-  line-height:1.6;
-  margin:12px 0;
-}
-
-.reddit-preview-media {margin-top:12px}
-
-.reddit-open-link {
-  display:inline-block;
-  margin-top:16px;
-  padding:11px 16px;
-  border-radius:8px;
-  background:#ff4500;
-  color:white;
-  text-decoration:none;
-  font-weight:bold;
-}
-
-/* GOOGLE SEARCH DARK MODE */
-
-body.dark-mode .gsc-control-cse,
-body.dark-mode .gsc-control-cse .gsc-table-result,
-body.dark-mode .gsc-webResult,
-body.dark-mode .gsc-results-wrapper-overlay,
-body.dark-mode .gsc-results-wrapper-visible,
-body.dark-mode .gsc-result {
-  background:#242424!important;
-  color:#f5f5f5!important;
-  border-color:#555!important;
-}
-
-body.dark-mode .gsc-input-box,
-body.dark-mode .gsc-input-box-hover,
-body.dark-mode .gsc-input-box-focus {
-  background:#333!important;
-  border-color:#666!important;
-}
-
-body.dark-mode .gsc-input-box input,
-body.dark-mode input.gsc-input {
-  background:#333!important;
-  color:#fff!important;
-}
-
-body.dark-mode .gsc-control-cse *,
-body.dark-mode .gsc-webResult * {
-  color:#eee!important;
-}
-
-body.dark-mode .gsc-search-button-v2 {
-  background:#6750a4!important;
-  border-color:#6750a4!important;
-}
-
-body.dark-mode .gsc-cursor-page {
-  color:#fff!important;
-}
-
-body.dark-mode .gsc-webResult a {
-  color:#b9a4ff!important;
-}
-
-body.dark-mode .gsc-completion-container {
-  background:#242424!important;
-  border:1px solid #555!important;
-  box-shadow:0 4px 12px rgba(0,0,0,.5)!important;
-}
-
-body.dark-mode .gsc-completion-container table,
-body.dark-mode .gsc-completion-container tbody,
-body.dark-mode .gsc-completion-container tr,
-body.dark-mode .gsc-completion-container td,
-body.dark-mode .gsc-completion-container .gsc-completion {
-  background:#242424!important;
-  color:#fff!important;
-  border-color:#555!important;
-}
-
-body.dark-mode .gsc-completion-container .gsc-completion:hover,
-body.dark-mode .gsc-completion-container .gsc-completion-selected {
-  background:#403653!important;
-  color:#fff!important;
-}
-
-body.dark-mode .gsc-completion-container * {
-  color:#fff!important;
-}
-
-body.dark-mode .gsc-tabHeader,
-body.dark-mode .gsc-tabhActive,
-body.dark-mode .gsc-tabhInactive {
-  background:transparent!important;
-  background-color:transparent!important;
-  background-image:none!important;
-  color:#fff!important;
-  border:none!important;
-  box-shadow:none!important;
-}
-
-body.dark-mode .gsc-tabHeader:hover,
-body.dark-mode .gsc-tabhActive,
-body.dark-mode .gsc-tabhInactive:hover {
-  background:transparent!important;
-  color:#fff!important;
-  box-shadow:none!important;
-}
-
-body.dark-mode .gsc-cursor-box,
-body.dark-mode .gsc-cursor-box .gsc-cursor-page,
-body.dark-mode .gsc-cursor-box .gsc-cursor-current-page {
-  background:transparent!important;
-  background-color:transparent!important;
-  background-image:none!important;
-  color:#fff!important;
-  border:none!important;
-  box-shadow:none!important;
-  text-decoration:none!important;
-}
-
-body.dark-mode .gsc-cursor-box .gsc-cursor-page:hover,
-body.dark-mode .gsc-cursor-box .gsc-cursor-current-page:hover {
-  background:transparent!important;
-  color:#fff!important;
-  border:none!important;
-  box-shadow:none!important;
-}
-
-@media(max-width:520px) {
-  body {padding:10px}
-  .bookmarks-heading {
-    align-items:flex-start;
-    flex-direction:column;
-  }
-}
 </style>
-
-<script async src="https://cse.google.com/cse.js?cx=d59db02eddc744e43"></script>
 </head>
 
 <body>
 
 <div class="top-bar">
-  <button id="themeToggle" onclick="toggleTheme()">🌙 Dark Mode</button>
-</div>
-
-<div class="bookmarks-section">
-  <div class="bookmarks-heading">
-    <span>⭐ Bookmarks</span>
-    <button id="bookmarkCurrentButton" onclick="bookmarkCurrentPage()">
-      ☆ Bookmark This Page
-    </button>
-  </div>
-  <div id="bookmarksList">
-    <p id="bookmarksEmpty">Your saved websites will appear here.</p>
-  </div>
+  <button id="themeToggle" onclick="toggleTheme()">
+    🌙 Dark Mode
+  </button>
 </div>
 
 <div class="section">
-  <h2>Search the Internet</h2>
-  <div class="gcse-search"></div>
-</div>
-
-<div class="section">
-  <h2>Multi-Website Viewer</h2>
+  <h2>Website Embedder</h2>
 
   <input
     id="url"
+    type="text"
     placeholder="Paste a website link here"
     onkeydown="if(event.key === 'Enter') openWebsite()"
   >
@@ -519,8 +243,13 @@ body.dark-mode .gsc-cursor-box .gsc-cursor-current-page:hover {
   </button>
 
   <div id="viewerShell">
+
     <div class="tabs-container" id="tabsContainer">
-      <button id="newTabButton" onclick="createTab()" title="New tab">+</button>
+      <button
+        id="newTabButton"
+        onclick="createTab()"
+        title="New tab"
+      >+</button>
     </div>
 
     <div class="viewer-toolbar">
@@ -530,38 +259,17 @@ body.dark-mode .gsc-cursor-box .gsc-cursor-current-page:hover {
     </div>
 
     <div id="tabPanels"></div>
+
   </div>
 </div>
 
 <script>
 
-/* STORAGE */
-
-const fallbackStorage = {};
-
-function readSavedValue(key,fallback="") {
-  try {
-    const value = localStorage.getItem(key);
-    return value === null ? fallback : value;
-  } catch(error) {
-    return Object.prototype.hasOwnProperty.call(fallbackStorage,key)
-      ? fallbackStorage[key]
-      : fallback;
-  }
-}
-
-function writeSavedValue(key,value) {
-  try {
-    localStorage.setItem(key,value);
-  } catch(error) {
-    fallbackStorage[key] = String(value);
-  }
-}
-
 /* THEME */
 
 function applyTheme(theme) {
   document.body.classList.toggle("dark-mode",theme==="dark");
+
   document.getElementById("themeToggle").textContent =
     theme==="dark" ? "☀️ Light Mode" : "🌙 Dark Mode";
 }
@@ -571,13 +279,23 @@ function toggleTheme() {
     ? "light"
     : "dark";
 
-  writeSavedValue("viewerTheme",next);
+  try {
+    localStorage.setItem("viewerTheme",next);
+  } catch(error) {}
+
   applyTheme(next);
 }
 
-applyTheme(readSavedValue("viewerTheme","light"));
+let savedTheme = "light";
 
-/* TAB SYSTEM */
+try {
+  savedTheme = localStorage.getItem("viewerTheme") || "light";
+} catch(error) {}
+
+applyTheme(savedTheme);
+
+
+/* TABS */
 
 let tabs = [];
 let activeTabId = null;
@@ -585,8 +303,12 @@ let nextTabId = 1;
 
 function createTab() {
   const id = nextTabId++;
-  const tab = {id:id,title:"New Tab",url:""};
-  tabs.push(tab);
+
+  tabs.push({
+    id,
+    title:"New Tab",
+    url:""
+  });
 
   const tabButton = document.createElement("button");
   tabButton.className = "tab";
@@ -610,25 +332,30 @@ function createTab() {
   tabButton.append(title,closeButton);
 
   document.getElementById("tabsContainer")
-    .insertBefore(tabButton,document.getElementById("newTabButton"));
+    .insertBefore(
+      tabButton,
+      document.getElementById("newTabButton")
+    );
 
   const panel = document.createElement("div");
   panel.className = "tab-panel";
   panel.dataset.tabId = id;
 
   panel.innerHTML = `
-    <div class="tab-message" style="margin-top:12px;color:var(--muted);">
-      New tab. Enter a website address above or search the Internet.
+    <div class="tab-message">
+      New tab. Enter a website address above.
     </div>
+
     <div class="compatibility">
       Website status: Waiting for a link.
     </div>
+
     <div class="tab-viewer"></div>
   `;
 
   document.getElementById("tabPanels").appendChild(panel);
+
   switchTab(id);
-  return id;
 }
 
 function switchTab(id) {
@@ -659,10 +386,16 @@ function closeTab(id) {
   if (index===-1) return;
 
   const wasActive = activeTabId===id;
+
   tabs.splice(index,1);
 
-  document.querySelector('.tab[data-tab-id="'+id+'"]')?.remove();
-  document.querySelector('.tab-panel[data-tab-id="'+id+'"]')?.remove();
+  document.querySelector(
+    '.tab[data-tab-id="'+id+'"]'
+  )?.remove();
+
+  document.querySelector(
+    '.tab-panel[data-tab-id="'+id+'"]'
+  )?.remove();
 
   if (tabs.length===0) {
     createTab();
@@ -697,17 +430,24 @@ function updateTabTitle(title,url) {
   }
 }
 
-/* FULL SCREEN */
+
+/* FULLSCREEN */
 
 function toggleFullscreen() {
   const shell = document.getElementById("viewerShell");
 
   if (!document.fullscreenElement) {
+    if (!shell.requestFullscreen) {
+      getActivePanel().querySelector(".tab-message").textContent =
+        "Fullscreen is not supported in this environment.";
+      return;
+    }
+
     shell.requestFullscreen().catch(() => {
       const panel = getActivePanel();
       if (panel) {
         panel.querySelector(".tab-message").textContent =
-          "Full screen could not be opened.";
+          "Fullscreen could not be opened.";
       }
     });
   } else {
@@ -722,89 +462,13 @@ document.addEventListener("fullscreenchange",() => {
       : "⛶ Full Screen";
 });
 
-/* REDDIT POST PREVIEW */
 
-function embedRedditPost(url,viewer,message,compatibility) {
-  const match = url.pathname.match(
-    /^\/r\/([^/]+)\/comments\/([a-z0-9]+)(?:\/([^/]+))?/i
-  );
-
-  if (!match) {
-    message.textContent =
-      "Reddit post not detected. Please use a link to an individual post.";
-
-    compatibility.textContent =
-      "Website status: Enter a Reddit post link containing /comments/ and a post ID.";
-
-    return true;
-  }
-
-  const subreddit = match[1];
-  const slug = match[3] || "";
-
-  const postUrl =
-    "https://www.reddit.com/r/"+subreddit+
-    "/comments/"+match[2]+(slug?"/"+slug:"")+"/";
-
-  const card = document.createElement("article");
-  card.className = "reddit-preview";
-
-  const header = document.createElement("div");
-  header.className = "reddit-preview-header";
-
-  const logo = document.createElement("span");
-  logo.className = "reddit-logo";
-  logo.textContent = "r";
-  logo.setAttribute("aria-label","Reddit");
-
-  const community = document.createElement("strong");
-  community.textContent = "r/"+subreddit;
-
-  header.append(logo,community);
-
-  const heading = document.createElement("h3");
-  heading.textContent = slug
-    ? slug.replace(/[-_]+/g," ").replace(/^./,c=>c.toUpperCase())
-    : "Reddit post";
-
-  const details = document.createElement("p");
-  details.className = "reddit-preview-note";
-  details.textContent = "r/"+subreddit;
-
-  const body = document.createElement("p");
-  body.className = "reddit-preview-body";
-  body.style.whiteSpace = "pre-wrap";
-  body.style.overflowWrap = "anywhere";
-  body.textContent =
-    "This standalone version cannot retrieve Reddit post details automatically. You can still open the original post below.";
-
-  const media = document.createElement("div");
-  media.className = "reddit-preview-media";
-
-  const openLink = document.createElement("a");
-  openLink.className = "reddit-open-link";
-  openLink.href = postUrl;
-  openLink.target = "_blank";
-  openLink.rel = "noopener noreferrer";
-  openLink.textContent = "Open Reddit post ↗";
-
-  card.append(header,heading,details,body,media,openLink);
-  viewer.appendChild(card);
-
-  message.textContent =
-    "Reddit link recognized. Open the original post to view its content.";
-
-  compatibility.textContent =
-    "Website status: Standalone Reddit preview mode. Automatic post details require a separate backend service.";
-
-  return true;
-}
-
-/* WEBSITE VIEWER */
+/* WEBSITE EMBEDDER */
 
 function openWebsite() {
   const input = document.getElementById("url").value.trim();
   const panel = getActivePanel();
+
   if (!panel) return;
 
   const viewer = panel.querySelector(".tab-viewer");
@@ -819,35 +483,15 @@ function openWebsite() {
     url = new URL(
       /^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(input)
         ? input
-        : "https://"+input
+        : "https://" + input
     );
 
     if (!["https:","http:"].includes(url.protocol)) {
       throw new Error("Invalid protocol");
     }
 
-    for (let i=0;i<3;i++) {
-      if (
-        url.hostname.replace(/^www\./,"")==="google.com" &&
-        url.pathname==="/url"
-      ) {
-        const destination =
-          url.searchParams.get("q") ||
-          url.searchParams.get("url");
-
-        if (!destination) break;
-        url = new URL(destination);
-      } else {
-        break;
-      }
-    }
-
-    if (!["https:","http:"].includes(url.protocol)) {
-      throw new Error("Invalid link");
-    }
-
-  } catch {
-    message.textContent = "Please enter a valid link.";
+  } catch(error) {
+    message.textContent = "Please enter a valid website link.";
     compatibility.textContent = "Website status: Invalid link.";
     viewer.replaceChildren();
     return;
@@ -856,14 +500,9 @@ function openWebsite() {
   viewer.replaceChildren();
 
   const host = url.hostname.replace(/^www\./,"");
+
   updateTabTitle(host,url.href);
 
-  /* REDDIT */
-
-  if (host==="reddit.com" || host.endsWith(".reddit.com")) {
-    embedRedditPost(url,viewer,message,compatibility);
-    return;
-  }
 
   /* YOUTUBE */
 
@@ -878,6 +517,7 @@ function openWebsite() {
   ) {
     if (url.pathname==="/watch") {
       videoId = url.searchParams.get("v");
+
     } else if (
       url.pathname.startsWith("/embed/") ||
       url.pathname.startsWith("/shorts/")
@@ -889,26 +529,32 @@ function openWebsite() {
   if (videoId && /^[a-zA-Z0-9_-]{11}$/.test(videoId)) {
     const frame = document.createElement("iframe");
 
-    frame.src = "https://www.youtube.com/embed/"+videoId;
+    frame.src = "https://www.youtube.com/embed/" + videoId;
     frame.title = "YouTube video player";
     frame.allowFullscreen = true;
+
     frame.allow =
       "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+
     frame.referrerPolicy = "strict-origin-when-cross-origin";
 
     viewer.appendChild(frame);
 
     message.textContent = "YouTube video successfully embedded.";
     compatibility.textContent = "Website status: YouTube player ready.";
+
     return;
   }
+
 
   /* OTHER WEBSITES */
 
   const frame = document.createElement("iframe");
+
   frame.src = url.href;
-  frame.title = host+" website viewer";
+  frame.title = host + " website viewer";
   frame.allowFullscreen = true;
+
   frame.referrerPolicy = "strict-origin-when-cross-origin";
   frame.allow = "fullscreen; clipboard-read; clipboard-write";
   frame.loading = "eager";
@@ -916,7 +562,7 @@ function openWebsite() {
   viewer.appendChild(frame);
 
   message.textContent =
-    "Attempting to display "+host+" inside the viewer.";
+    "Attempting to display " + host + " inside the viewer.";
 
   compatibility.textContent =
     "Website status: Embedding attempted. Some websites may block iframe access.";
@@ -927,162 +573,12 @@ function openWebsite() {
   });
 }
 
-/* GOOGLE SEARCH RESULTS */
 
-document.addEventListener("click",event => {
-  const link = event.target.closest(".gsc-webResult .gs-title a");
-  if (!link) return;
+/* START */
 
-  event.preventDefault();
-
-  document.getElementById("url").value = link.href;
-  openWebsite();
-
-  document.getElementById("viewerShell").scrollIntoView({
-    behavior:"smooth",
-    block:"start"
-  });
-});
-
-/* BOOKMARKS */
-
-const BOOKMARKS_STORAGE_KEY = "multiWebsiteViewerBookmarks";
-let bookmarks = loadBookmarks();
-
-function loadBookmarks() {
-  try {
-    const saved = JSON.parse(
-      readSavedValue(BOOKMARKS_STORAGE_KEY,"[]")
-    );
-
-    return Array.isArray(saved)
-      ? saved.filter(item =>
-          item &&
-          typeof item.url==="string" &&
-          typeof item.title==="string"
-        )
-      : [];
-  } catch {
-    return [];
-  }
-}
-
-function saveBookmarks() {
-  try {
-    writeSavedValue(
-      BOOKMARKS_STORAGE_KEY,
-      JSON.stringify(bookmarks)
-    );
-    return true;
-  } catch {
-    return false;
-  }
-}
-
-function renderBookmarks() {
-  const list = document.getElementById("bookmarksList");
-  if (!list) return;
-
-  list.replaceChildren();
-
-  if (bookmarks.length===0) {
-    const empty = document.createElement("p");
-    empty.id = "bookmarksEmpty";
-    empty.textContent = "Your saved websites will appear here.";
-    list.appendChild(empty);
-    return;
-  }
-
-  bookmarks.forEach((bookmark,index) => {
-    const entry = document.createElement("div");
-    entry.className = "bookmark-entry";
-
-    const openButton = document.createElement("button");
-    openButton.className = "bookmark-open";
-    openButton.type = "button";
-    openButton.textContent = bookmark.title;
-    openButton.title = bookmark.url;
-    openButton.onclick = () => openBookmark(index);
-
-    const removeButton = document.createElement("button");
-    removeButton.className = "bookmark-remove";
-    removeButton.type = "button";
-    removeButton.textContent = "×";
-    removeButton.title = "Remove bookmark";
-    removeButton.setAttribute(
-      "aria-label",
-      "Remove "+bookmark.title+" bookmark"
-    );
-    removeButton.onclick = () => removeBookmark(index);
-
-    entry.append(openButton,removeButton);
-    list.appendChild(entry);
-  });
-}
-
-function bookmarkCurrentPage() {
-  const tab = tabs.find(item => item.id===activeTabId);
-  const message = getActivePanel()?.querySelector(".tab-message");
-
-  if (!tab || !tab.url) {
-    if (message) {
-      message.textContent =
-        "Open a website in this tab before bookmarking it.";
-    }
-    return;
-  }
-
-  if (bookmarks.some(item => item.url===tab.url)) {
-    if (message) {
-      message.textContent = "This website is already bookmarked.";
-    }
-    return;
-  }
-
-  bookmarks.push({
-    title:tab.title || new URL(tab.url).hostname,
-    url:tab.url
-  });
-
-  if (!saveBookmarks()) {
-    bookmarks.pop();
-    if (message) {
-      message.textContent =
-        "Bookmarks could not be saved in this browser.";
-    }
-    return;
-  }
-
-  renderBookmarks();
-
-  if (message) message.textContent = "Bookmark saved!";
-}
-
-function openBookmark(index) {
-  const bookmark = bookmarks[index];
-  if (!bookmark) return;
-
-  document.getElementById("url").value = bookmark.url;
-  openWebsite();
-}
-
-function removeBookmark(index) {
-  if (index<0 || index>=bookmarks.length) return;
-
-  const removed = bookmarks.splice(index,1)[0];
-
-  if (!saveBookmarks()) {
-    bookmarks.splice(index,0,removed);
-    return;
-  }
-
-  renderBookmarks();
-}
-
-renderBookmarks();
 createTab();
 
 </script>
+
 </body>
 </html>
-
