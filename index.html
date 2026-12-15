@@ -4,7 +4,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="origin">
 <title>Website Embedder</title>
+
+<!-- GOOGLE PROGRAMMABLE SEARCH -->
+<script async src="https://cse.google.com/cse.js?cx=d59db02eddc744e43"></script>
 
 <style>
 :root {
@@ -33,6 +37,8 @@ body.dark-mode {
   --active-tab:#242424;
 }
 
+* { box-sizing:border-box; }
+
 html,body {
   min-height:100%;
   margin:0;
@@ -40,7 +46,6 @@ html,body {
 }
 
 body {
-  box-sizing:border-box;
   min-height:100vh;
   font-family:Arial,sans-serif;
   padding:15px;
@@ -63,7 +68,6 @@ body {
 }
 
 input {
-  box-sizing:border-box;
   width:100%;
   padding:13px;
   border:1px solid var(--border);
@@ -73,9 +77,7 @@ input {
   color:var(--text);
 }
 
-input::placeholder {
-  color:var(--muted);
-}
+input::placeholder { color:var(--muted); }
 
 button {
   padding:13px;
@@ -88,14 +90,42 @@ button {
   cursor:pointer;
 }
 
-button:hover {
-  opacity:.88;
-}
+button:hover { opacity:.88; }
 
 #themeToggle {
   width:auto;
   padding:10px 16px;
   margin:0;
+}
+
+.bookmarks-list {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:12px;
+}
+
+.bookmark-item {
+  display:flex;
+  align-items:center;
+  gap:5px;
+  background:var(--tab);
+  color:var(--text);
+  padding:7px 10px;
+  border-radius:8px;
+  border:1px solid var(--border);
+}
+
+.bookmark-open,.bookmark-delete {
+  background:transparent;
+  color:var(--text);
+  padding:5px;
+  margin:0;
+}
+
+.empty-bookmarks,.muted {
+  color:var(--muted);
+  font-size:14px;
 }
 
 .tabs-container {
@@ -137,7 +167,6 @@ button:hover {
 }
 
 .close-tab {
-  flex:0 0 auto;
   padding:0;
   margin:0;
   width:20px;
@@ -145,7 +174,6 @@ button:hover {
   border-radius:50%;
   background:transparent;
   color:var(--text);
-  font-size:16px;
 }
 
 #newTabButton {
@@ -154,17 +182,11 @@ button:hover {
   height:38px;
   padding:0;
   margin:0 0 5px;
-  border-radius:8px;
   font-size:23px;
 }
 
-.tab-panel {
-  display:none;
-}
-
-.tab-panel.active {
-  display:block;
-}
+.tab-panel { display:none; }
+.tab-panel.active { display:block; }
 
 .tab-message {
   margin-top:12px;
@@ -194,19 +216,34 @@ iframe {
   display:flex;
   justify-content:flex-end;
   margin-top:12px;
+  gap:8px;
+  flex-wrap:wrap;
 }
 
-#fullscreenButton {
+#fullscreenButton,#bookmarkCurrentButton {
   width:auto;
   margin:0;
   padding:11px 18px;
+}
+
+.youtube-search {
+  margin-top:15px;
+}
+
+/* GOOGLE SEARCH RESULTS */
+
+.gcse-search {
+  color:#222;
+  background:#fff;
+  border-radius:8px;
+  padding:8px;
+  min-height:100px;
 }
 
 #viewerShell:fullscreen {
   background:var(--background);
   color:var(--text);
   padding:15px;
-  box-sizing:border-box;
   width:100%;
   height:100%;
   overflow:auto;
@@ -214,8 +251,11 @@ iframe {
 
 #viewerShell:fullscreen iframe {
   height:calc(100vh - 180px);
-  margin-top:0;
-  border:none;
+}
+
+@media(max-width:600px) {
+  body { padding:10px; }
+  iframe { height:600px; }
 }
 </style>
 </head>
@@ -227,6 +267,38 @@ iframe {
     🌙 Dark Mode
   </button>
 </div>
+
+<!-- BOOKMARKS -->
+
+<div class="section">
+  <h2>⭐ Bookmarks</h2>
+  <div id="bookmarksList" class="bookmarks-list">
+    <span class="empty-bookmarks">No bookmarks saved yet.</span>
+  </div>
+</div>
+
+<!-- NEW YOUTUBE SEARCH SECTION -->
+
+<div class="section">
+  <h2>YouTube Search</h2>
+
+  <p class="muted">
+    Search Google for videos hosted on YouTube.
+  </p>
+
+  <div class="youtube-search">
+    <div class="gcse-search"
+         data-as_sitesearch="youtube.com">
+    </div>
+  </div>
+
+  <p class="muted">
+    Search results may be available even when YouTube playback
+    is restricted on the device.
+  </p>
+</div>
+
+<!-- WEBSITE EMBEDDER -->
 
 <div class="section">
   <h2>Website Embedder</h2>
@@ -253,9 +325,21 @@ iframe {
     </div>
 
     <div class="viewer-toolbar">
-      <button id="fullscreenButton" onclick="toggleFullscreen()">
+
+      <button
+        id="bookmarkCurrentButton"
+        onclick="bookmarkCurrentPage()"
+      >
+        ☆ Bookmark This Page
+      </button>
+
+      <button
+        id="fullscreenButton"
+        onclick="toggleFullscreen()"
+      >
         ⛶ Full Screen
       </button>
+
     </div>
 
     <div id="tabPanels"></div>
@@ -265,19 +349,22 @@ iframe {
 
 <script>
 
-/* THEME */
+/* DARK / LIGHT MODE */
 
 function applyTheme(theme) {
-  document.body.classList.toggle("dark-mode",theme==="dark");
+  document.body.classList.toggle(
+    "dark-mode",
+    theme === "dark"
+  );
 
   document.getElementById("themeToggle").textContent =
-    theme==="dark" ? "☀️ Light Mode" : "🌙 Dark Mode";
+    theme === "dark" ? "☀️ Light Mode" : "🌙 Dark Mode";
 }
 
 function toggleTheme() {
-  const next = document.body.classList.contains("dark-mode")
-    ? "light"
-    : "dark";
+  const next =
+    document.body.classList.contains("dark-mode")
+      ? "light" : "dark";
 
   try {
     localStorage.setItem("viewerTheme",next);
@@ -293,6 +380,100 @@ try {
 } catch(error) {}
 
 applyTheme(savedTheme);
+
+
+/* BOOKMARKS */
+
+let bookmarks = [];
+
+try {
+  bookmarks = JSON.parse(
+    localStorage.getItem("viewerBookmarks") || "[]"
+  );
+
+  if (!Array.isArray(bookmarks)) bookmarks = [];
+} catch(error) {
+  bookmarks = [];
+}
+
+function saveBookmarks() {
+  try {
+    localStorage.setItem(
+      "viewerBookmarks",
+      JSON.stringify(bookmarks)
+    );
+  } catch(error) {
+    alert("Bookmarks could not be saved in this browser.");
+  }
+
+  renderBookmarks();
+}
+
+function renderBookmarks() {
+  const list = document.getElementById("bookmarksList");
+  list.replaceChildren();
+
+  if (bookmarks.length === 0) {
+    const empty = document.createElement("span");
+    empty.className = "empty-bookmarks";
+    empty.textContent = "No bookmarks saved yet.";
+    list.appendChild(empty);
+    return;
+  }
+
+  bookmarks.forEach((bookmark,index) => {
+    const item = document.createElement("div");
+    item.className = "bookmark-item";
+
+    const open = document.createElement("button");
+    open.className = "bookmark-open";
+    open.textContent = "🔗 " + bookmark.title;
+
+    open.onclick = () => {
+      document.getElementById("url").value = bookmark.url;
+      openWebsite();
+    };
+
+    const remove = document.createElement("button");
+    remove.className = "bookmark-delete";
+    remove.textContent = "×";
+
+    remove.onclick = () => {
+      bookmarks.splice(index,1);
+      saveBookmarks();
+    };
+
+    item.append(open,remove);
+    list.appendChild(item);
+  });
+}
+
+function bookmarkCurrentPage() {
+  const tab = tabs.find(item => item.id === activeTabId);
+
+  if (!tab || !tab.url) {
+    alert("Open a website before bookmarking it.");
+    return;
+  }
+
+  if (bookmarks.some(item => item.url === tab.url)) {
+    alert("This website is already bookmarked.");
+    return;
+  }
+
+  bookmarks.push({
+    title:tab.title,
+    url:tab.url
+  });
+
+  saveBookmarks();
+
+  document.getElementById(
+    "bookmarkCurrentButton"
+  ).textContent = "★ Bookmarked!";
+}
+
+renderBookmarks();
 
 
 /* TABS */
@@ -322,7 +503,6 @@ function createTab() {
   const closeButton = document.createElement("button");
   closeButton.className = "close-tab";
   closeButton.textContent = "×";
-  closeButton.title = "Close tab";
 
   closeButton.onclick = event => {
     event.stopPropagation();
@@ -331,35 +511,34 @@ function createTab() {
 
   tabButton.append(title,closeButton);
 
-  document.getElementById("tabsContainer")
-    .insertBefore(
-      tabButton,
-      document.getElementById("newTabButton")
-    );
+  document.getElementById("tabsContainer").insertBefore(
+    tabButton,
+    document.getElementById("newTabButton")
+  );
 
   const panel = document.createElement("div");
   panel.className = "tab-panel";
   panel.dataset.tabId = id;
 
-  panel.innerHTML = `
-    <div class="tab-message">
-      New tab. Enter a website address above.
-    </div>
+  const message = document.createElement("div");
+  message.className = "tab-message";
+  message.textContent = "New tab. Enter a website address above.";
 
-    <div class="compatibility">
-      Website status: Waiting for a link.
-    </div>
+  const compatibility = document.createElement("div");
+  compatibility.className = "compatibility";
+  compatibility.textContent = "Website status: Waiting for a link.";
 
-    <div class="tab-viewer"></div>
-  `;
+  const viewer = document.createElement("div");
+  viewer.className = "tab-viewer";
 
+  panel.append(message,compatibility,viewer);
   document.getElementById("tabPanels").appendChild(panel);
 
   switchTab(id);
 }
 
 function switchTab(id) {
-  const tab = tabs.find(item => item.id===id);
+  const tab = tabs.find(item => item.id === id);
   if (!tab) return;
 
   activeTabId = id;
@@ -367,37 +546,40 @@ function switchTab(id) {
   document.querySelectorAll(".tab").forEach(button => {
     button.classList.toggle(
       "active",
-      Number(button.dataset.tabId)===id
+      Number(button.dataset.tabId) === id
     );
   });
 
   document.querySelectorAll(".tab-panel").forEach(panel => {
     panel.classList.toggle(
       "active",
-      Number(panel.dataset.tabId)===id
+      Number(panel.dataset.tabId) === id
     );
   });
 
   document.getElementById("url").value = tab.url || "";
+
+  document.getElementById(
+    "bookmarkCurrentButton"
+  ).textContent = "☆ Bookmark This Page";
 }
 
 function closeTab(id) {
-  const index = tabs.findIndex(item => item.id===id);
-  if (index===-1) return;
+  const index = tabs.findIndex(item => item.id === id);
+  if (index === -1) return;
 
-  const wasActive = activeTabId===id;
-
+  const wasActive = activeTabId === id;
   tabs.splice(index,1);
 
   document.querySelector(
-    '.tab[data-tab-id="'+id+'"]'
+    '.tab[data-tab-id="' + id + '"]'
   )?.remove();
 
   document.querySelector(
-    '.tab-panel[data-tab-id="'+id+'"]'
+    '.tab-panel[data-tab-id="' + id + '"]'
   )?.remove();
 
-  if (tabs.length===0) {
+  if (tabs.length === 0) {
     createTab();
     return;
   }
@@ -409,19 +591,19 @@ function closeTab(id) {
 
 function getActivePanel() {
   return document.querySelector(
-    '.tab-panel[data-tab-id="'+activeTabId+'"]'
+    '.tab-panel[data-tab-id="' + activeTabId + '"]'
   );
 }
 
 function updateTabTitle(title,url) {
-  const tab = tabs.find(item => item.id===activeTabId);
+  const tab = tabs.find(item => item.id === activeTabId);
   if (!tab) return;
 
   tab.title = title;
   tab.url = url || "";
 
   const button = document.querySelector(
-    '.tab[data-tab-id="'+activeTabId+'"]'
+    '.tab[data-tab-id="' + activeTabId + '"]'
   );
 
   if (button) {
@@ -438,8 +620,11 @@ function toggleFullscreen() {
 
   if (!document.fullscreenElement) {
     if (!shell.requestFullscreen) {
-      getActivePanel().querySelector(".tab-message").textContent =
-        "Fullscreen is not supported in this environment.";
+      const panel = getActivePanel();
+      if (panel) {
+        panel.querySelector(".tab-message").textContent =
+          "Fullscreen is not supported in this environment.";
+      }
       return;
     }
 
@@ -503,19 +688,23 @@ function openWebsite() {
 
   updateTabTitle(host,url.href);
 
+  document.getElementById(
+    "bookmarkCurrentButton"
+  ).textContent = "☆ Bookmark This Page";
 
-  /* YOUTUBE */
+
+  /* YOUTUBE VIDEO EMBEDDING */
 
   let videoId = null;
 
-  if (host==="youtu.be") {
+  if (host === "youtu.be") {
     videoId = url.pathname.slice(1).split("/")[0];
 
   } else if (
-    host==="youtube.com" ||
-    host==="m.youtube.com"
+    host === "youtube.com" ||
+    host === "m.youtube.com"
   ) {
-    if (url.pathname==="/watch") {
+    if (url.pathname === "/watch") {
       videoId = url.searchParams.get("v");
 
     } else if (
@@ -529,19 +718,24 @@ function openWebsite() {
   if (videoId && /^[a-zA-Z0-9_-]{11}$/.test(videoId)) {
     const frame = document.createElement("iframe");
 
-    frame.src = "https://www.youtube.com/embed/" + videoId;
+    frame.src =
+      "https://www.youtube.com/embed/" + videoId;
+
     frame.title = "YouTube video player";
     frame.allowFullscreen = true;
 
     frame.allow =
       "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
 
-    frame.referrerPolicy = "strict-origin-when-cross-origin";
+    frame.referrerPolicy =
+      "strict-origin-when-cross-origin";
 
     viewer.appendChild(frame);
 
-    message.textContent = "YouTube video successfully embedded.";
-    compatibility.textContent = "Website status: YouTube player ready.";
+    message.textContent = "YouTube video player requested.";
+
+    compatibility.textContent =
+      "Playback depends on YouTube availability and device restrictions.";
 
     return;
   }
@@ -555,8 +749,12 @@ function openWebsite() {
   frame.title = host + " website viewer";
   frame.allowFullscreen = true;
 
-  frame.referrerPolicy = "strict-origin-when-cross-origin";
-  frame.allow = "fullscreen; clipboard-read; clipboard-write";
+  frame.referrerPolicy =
+    "strict-origin-when-cross-origin";
+
+  frame.allow =
+    "fullscreen; clipboard-read; clipboard-write";
+
   frame.loading = "eager";
 
   viewer.appendChild(frame);
@@ -565,11 +763,11 @@ function openWebsite() {
     "Attempting to display " + host + " inside the viewer.";
 
   compatibility.textContent =
-    "Website status: Embedding attempted. Some websites may block iframe access.";
+    "Embedding attempted. Some websites block iframe access.";
 
   frame.addEventListener("load",() => {
     compatibility.textContent =
-      "Website status: Frame loaded. Check whether the content is visible.";
+      "The frame loaded. Check whether the website content is visible.";
   });
 }
 
